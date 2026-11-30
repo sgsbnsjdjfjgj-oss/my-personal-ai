@@ -13,7 +13,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
-      - run: flutter create . --platforms=android
+      - run: flutter create . --project-name my_personal_ai --platforms=android
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
@@ -28,10 +28,11 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
-      - run: flutter create . --platforms=windows
+      - run: flutter create . --project-name my_personal_ai --platforms=windows
       - run: flutter pub get
       - run: flutter build windows --release
       - uses: actions/upload-artifact@v4
         with:
           name: Windows-App
           path: build/windows/x64/runner/Release/
+          
